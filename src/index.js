@@ -13,7 +13,7 @@ app.get('/external-api', async function(req, res) {
     res.send(data);
 });
 
-app.get('/test-db', asunc function (req, res) {
+app.get('/test-db', async function (req, res) {
     const mysql = require('mysql2');
     const connection = mysql.createConnection({
         host: process.env.DB_HOST,
