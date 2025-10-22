@@ -17,8 +17,10 @@ services:
       db:
         condition: service_healthy
         # restart: true
-    networks:
-      - external-api_default
+    # networks:
+    #   - external-api_default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   db:
     image: mysql:8.0-debian
@@ -33,9 +35,9 @@ services:
       retries: 5 # retries - número de tentativas antes de considerar o container como unhealthy
       start_period: 10s # start_period - tempo de espera antes de iniciar os healthchecks
       # ou seja, o healthcheck será executado a cada 30 segundos, esperando até 5 segundos por uma resposta. Se o healthcheck falhar 5 vezes consecutivas, o container será marcado como unhealthy. O start_period de 10 segundos dá um tempo inicial para o banco de dados iniciar antes dos healthchecks começarem.
-    networks:
-      - external-api_default
+    # networks:
+    #   - external-api_default
 
-networks:
-  external-api_default:
-    external: true
+# networks:
+#   external-api_default:
+#     external: true
